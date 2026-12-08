@@ -51,3 +51,6 @@ src-tauri/gen
 
 # Glass 3D icon sources (377MB). Only the exported WebP in public/icons/glass is committed.
 Glass_3D_Icons/
+
+# Chrome extension signing key: never commit
+*.pem
