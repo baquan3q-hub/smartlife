@@ -4,13 +4,23 @@ import { C, GRAD } from "../theme";
 
 /** Splits "plain **accent** plain" into words, tagging the accent ones. A "\n" forces a line break. */
 const tokenize = (text: string) => {
-  const words: { w: string; accent: boolean }[] = [];
+  const words: { w: string; accent: boolean; tail?: string }[] = [];
   text.split("**").forEach((part, i) => {
     part
       .replace(/\n/g, " \n ")
       .split(" ")
       .filter(Boolean)
-      .forEach((w) => words.push({ w, accent: i % 2 === 1 }));
+      .forEach((w, j) => {
+        // "**tám app**, …": punctuation right after an accent stays on that word, in the plain colour
+        const prev = words[words.length - 1];
+        const m = j === 0 && !part.startsWith(" ") && prev && prev.w !== "\n" ? w.match(/^[,.;:!?…]+/) : null;
+        if (m) {
+          prev.tail = (prev.tail ?? "") + m[0];
+          w = w.slice(m[0].length);
+          if (!w) return;
+        }
+        words.push({ w, accent: i % 2 === 1 });
+      });
   });
   return words;
 };
@@ -55,7 +65,7 @@ export const KineticText: React.FC<{
         ...style,
       }}
     >
-      {tokenize(text).map(({ w, accent }, i) => {
+      {tokenize(text).map(({ w, accent, tail }, i) => {
         if (w === "\n") return <br key={i} />;
         const p = spring({ frame: frame - at - i * stagger, fps, config: { damping: 16, stiffness: 140, mass: 0.7 } });
         return (
@@ -72,6 +82,7 @@ export const KineticText: React.FC<{
             }}
           >
             {w}
+            {tail ? <span style={{ color, WebkitTextFillColor: color }}>{tail}</span> : null}
           </span>
         );
       })}
