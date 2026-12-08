@@ -33,19 +33,11 @@ Lịch học, việc cần làm, chi tiêu, GPA, thói quen, nhật ký và mộ
 
 ---
 
-## 1. Vấn đề: một ngày, tám app
+## 1. Vì sao tôi làm SmartLife
 
-Tôi là sinh viên, và tôi để ý thấy một ngày của mình và bạn bè trông như thế này:
+Nói thật thì SmartLife bắt đầu từ nhu cầu của chính tôi. Là sinh viên, tôi cần vài công cụ để quản lý việc học và cuộc sống hằng ngày cho thuận tiện, và tôi muốn chúng hoạt động đúng theo cách mình cần. Vì thế tôi tự làm lấy.
 
-> Lịch học chụp màn hình trong thư viện ảnh. Chi tiêu ghi trong file Excel, được ba hôm thì bỏ. Deadline nằm trong Zalo nhóm. GPA tính tay bằng máy tính bỏ túi mỗi cuối kỳ. Nhật ký viết trên giấy. Nhạc học bài mở trên một app khác.
-
-Mỗi công cụ đều tốt ở việc của nó. Vấn đề là **không công cụ nào nhìn thấy cả ngày của bạn**. Vì thế không ai trả lời được những câu sinh viên thật sự hỏi:
-
-- *"Kỳ này mình phải được bao nhiêu điểm để ra trường bằng Giỏi?"*
-- *"Tháng này mình tiêu lố ở đâu, và còn đủ tiền đến cuối tháng không?"*
-- *"Với điểm số và tính cách của mình, nên đi theo nghề gì?"*
-
-**Giả thuyết sản phẩm:** nếu gom dữ liệu học tập, thời gian và tiền bạc về một chỗ, thì một trợ lý AI có thể trả lời được những câu hỏi đó. Thứ giữ chân người dùng sẽ là các câu trả lời đó, chứ không phải số lượng tính năng.
+Lý do thứ hai là tôi muốn học cách làm ra một sản phẩm thật: tự nghĩ ra vấn đề, tự thiết kế, tự code, đưa cho người khác dùng thử rồi sửa theo phản hồi của họ. Làm SmartLife là cách tôi rèn những kỹ năng đó qua từng phiên bản.
 
 ## 2. Người dùng và việc họ cần làm
 
