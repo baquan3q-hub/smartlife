@@ -49,12 +49,16 @@ export function wwwAuthenticate(origin, error) {
 const b64u = (buf) => Buffer.from(buf).toString('base64url');
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest();
 
+// Ưu tiên MCP_OAUTH_SECRET riêng. Nếu chưa đặt, dẫn xuất khoá từ một secret server-only đã có
+// (băm kèm nhãn riêng nên không lộ secret gốc). Đổi secret gốc chỉ làm Claude phải kết nối lại.
+const SECRET_SOURCES = ['MCP_OAUTH_SECRET', 'GEMINI_API_KEYS', 'RESEND_API_KEY'];
+
 function secretKey() {
-    const secret = process.env.MCP_OAUTH_SECRET || '';
-    if (secret.length < 32) {
+    const name = SECRET_SOURCES.find((n) => (process.env[n] || '').length >= 32);
+    if (!name) {
         throw new ApiError(500, 'server_misconfigured', 'MCP_OAUTH_SECRET chưa được cấu hình (cần chuỗi ngẫu nhiên ≥ 32 ký tự).');
     }
-    return sha256(`smartlife-mcp-oauth:${secret}`);
+    return sha256(`smartlife-mcp-oauth:${name}:${process.env[name]}`);
 }
 
 /** Mã hoá + ký một object. `purpose` gắn vào AAD để mã client_id không dùng được như authorization code và ngược lại. */

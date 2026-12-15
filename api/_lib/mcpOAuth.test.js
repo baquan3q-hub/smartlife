@@ -43,11 +43,15 @@ describe('seal / unseal', () => {
         const bad = t.slice(0, -2) + (t.endsWith('AA') ? 'BB' : 'AA');
         expect(unseal(bad, 'code')).toBeNull();
     });
-    it('needs MCP_OAUTH_SECRET', () => {
-        const saved = process.env.MCP_OAUTH_SECRET;
-        delete process.env.MCP_OAUTH_SECRET;
+    it('needs a server secret, falls back to an existing one', () => {
+        const names = ['MCP_OAUTH_SECRET', 'GEMINI_API_KEYS', 'RESEND_API_KEY'];
+        const saved = Object.fromEntries(names.map((n) => [n, process.env[n]]));
+        names.forEach((n) => delete process.env[n]);
         expect(() => seal({}, 'code')).toThrow(ApiError);
-        process.env.MCP_OAUTH_SECRET = saved;
+        process.env.GEMINI_API_KEYS = 'AIza'.padEnd(39, 'k');
+        const t = seal({ a: 1 }, 'code');
+        expect(unseal(t, 'code')).toEqual({ a: 1 });
+        names.forEach((n) => (saved[n] === undefined ? delete process.env[n] : (process.env[n] = saved[n])));
     });
 });
 
