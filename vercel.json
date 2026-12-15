@@ -5,6 +5,9 @@
         },
         "api/cron-telegram.js": {
             "maxDuration": 60
+        },
+        "api/gemini.js": {
+            "maxDuration": 60
         }
     },
     "crons": [
@@ -23,6 +26,34 @@
     ],
     "rewrites": [
         {
+            "source": "/.well-known/oauth-protected-resource/:path*",
+            "destination": "/api/mcp?oauth=prm"
+        },
+        {
+            "source": "/.well-known/oauth-protected-resource",
+            "destination": "/api/mcp?oauth=prm"
+        },
+        {
+            "source": "/.well-known/oauth-authorization-server/:path*",
+            "destination": "/api/mcp?oauth=as"
+        },
+        {
+            "source": "/.well-known/oauth-authorization-server",
+            "destination": "/api/mcp?oauth=as"
+        },
+        {
+            "source": "/api/oauth/register",
+            "destination": "/api/mcp?oauth=register"
+        },
+        {
+            "source": "/api/oauth/token",
+            "destination": "/api/mcp?oauth=token"
+        },
+        {
+            "source": "/api/oauth/consent",
+            "destination": "/api/mcp?oauth=consent"
+        },
+        {
             "source": "/api/telegram",
             "destination": "/api/telegram.js"
         },
@@ -33,6 +64,10 @@
         {
             "source": "/api/gemini",
             "destination": "/api/gemini.js"
+        },
+        {
+            "source": "/api/search",
+            "destination": "/api/gemini?op=search"
         },
         {
             "source": "/api/send-email",
@@ -81,6 +116,10 @@
         {
             "source": "/api/v1/tasks/:id",
             "destination": "/api/v1/tasks?id=:id"
+        },
+        {
+            "source": "/t/:token",
+            "destination": "/api/v1/openapi?share=:token"
         },
         {
             "source": "/api/v1/(.*)",
