@@ -17,6 +17,7 @@ import GoalsDashboard from './components/GoalsDashboard';
 import CashFlowDashboard from './components/CashFlowDashboard';
 import SettingsModal from './components/SettingsModal';
 import Login from './components/Login';
+import McpAuthorizePage, { isMcpAuthorizeRoute, pendingMcpAuthorizeUrl, clearPendingMcpAuthorizeUrl, rememberMcpAuthorizeUrl } from './components/oauth/McpAuthorizePage';
 import WelcomeTourModal from './components/WelcomeTourModal';
 import MusicSpace from './components/MusicSpace';
 import PricingModal from './components/PricingModal';
@@ -2562,7 +2563,20 @@ const AppWrapper: React.FC = () => {
         return () => window.removeEventListener('hashchange', handleHashChange);
     }, []);
 
-    const isLocked = !!user || hash === '#/focus' || hash === '#/study';
+    // Trang "Cho phép kết nối" của Claude (OAuth cho MCP connector) — xem components/oauth/McpAuthorizePage.tsx
+    const onMcpAuthorize = isMcpAuthorizeRoute();
+    // Đăng nhập Google quay về trang chủ → đưa người dùng trở lại trang đồng ý đang dở
+    const pendingMcp = user && !onMcpAuthorize ? pendingMcpAuthorizeUrl() : null;
+    useEffect(() => {
+        if (!pendingMcp) return;
+        clearPendingMcpAuthorizeUrl();
+        window.location.replace(pendingMcp);
+    }, [pendingMcp]);
+    useEffect(() => {
+        if (onMcpAuthorize && !user && !loading) rememberMcpAuthorizeUrl();
+    }, [onMcpAuthorize, user, loading]);
+
+    const isLocked = (!!user && !onMcpAuthorize) || hash === '#/focus' || hash === '#/study';
 
     useEffect(() => {
         if (isLocked) {
@@ -2589,7 +2603,9 @@ const AppWrapper: React.FC = () => {
         return `${m.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
     };
 
-    if (loading) return <GlobalLoader />;
+    if (loading || pendingMcp) return <GlobalLoader />;
+
+    if (onMcpAuthorize) return user ? <McpAuthorizePage lang={lang} /> : <Login />;
 
     if (hash === '#/focus' || hash === '#/study') {
         return (
